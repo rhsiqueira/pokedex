@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Pokédex</h1>
+
+  <!-- 🔹 Campo de busca -->
+  <app-pokemon-search (search)="searchPokemon($event)"></app-pokemon-search>
+
+  <!-- 🔹 Indicador de carregamento -->
+  <div *ngIf="loading" class="loading">Carregando...</div>
+
+  <!-- 🔹 Lista de pokémons -->
+  <div class="pokemon-list" *ngIf="!loading">
+    <div
+      *ngFor="let p of pokemons"
+      class="pokemon-card"
+      [routerLink]="['/pokemon', p.id]"
+    >
+      <img [src]="p.sprites.front_default" [alt]="p.name" />
+      <h3>{{ p.name | titlecase }}</h3>
+    </div>
+  </div>
+
+  <!-- 🔹 Paginação -->
+  <div class="pagination" *ngIf="!loading && pokemons.length > 1">
+    <button (click)="prevPage()" [disabled]="currentPage === 0">Anterior</button>
+    <button (click)="nextPage()">Próximo</button>
+  </div>
+</div>
